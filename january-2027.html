@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>January 2027 calendar printable | Add notes and save a free PDF · Yearfold</title>
+<link rel="canonical" href="https://macouinea-web.github.io/2027-printable-calendar/january-2027.html">
+<meta name="description" content="Print January 2027 on one page. Add short notes before printing, choose Sunday or Monday start, or download a blank Letter or A4 PDF. No sign-up.">
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1190px;background:#efefea;color:#152f45;font:16px/1.45 Arial;padding:2vw}header,nav,.top,.foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding-bottom:12px;border-bottom:1px solid #bcc1c2}header b{font:bold 26px Georgia}header b:before{content:'◩';color:#ce542e;margin-right:9px}a{color:#164d6a;text-underline-offset:4px}h1,strong{font:normal clamp(32px,4vw,53px)/1 Georgia;letter-spacing:-1px}h1{margin:30px 0 10px}p{margin:10px 0 16px}button,select,input{background:white;color:inherit;font:inherit;padding:10px;border:1px solid #86949e;border-radius:6px}button,select{cursor:pointer}button{background:#173b51;color:white;font-weight:bold}button:hover{background:#265a72}nav{justify-content:flex-start}small{display:block;margin-top:10px}
+article{margin:18px 0;background:white;padding:3%;box-shadow:0 10px 28px #152f4518}.top{align-items:baseline}.top span{font:bold 12px Arial;letter-spacing:2px;color:#99432c}.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:20px;border-bottom:1px solid #aeb9bf}em{font:bold 13px Arial;padding:8px;text-transform:uppercase;border-bottom:2px solid #153349}.cell{min-height:90px;padding:5px;border-right:1px solid #bcc6cc;border-bottom:1px solid #bcc6cc;overflow-wrap:anywhere}.cell:nth-child(7n+1){border-left:1px solid #bcc6cc}.off{background:#f3f5f6}.cell b{display:block;font: bold 19px Georgia}.week b{color:#a13e23}.cell span{display:none}.cell input{font:14px Arial;border:0;border-radius:0;padding:6px 0;width:100%;border-bottom:1px dashed #b8c4ca}.cell:focus-within{background:#fff2de}.foot{margin-top:12px;font-size:13px}#help{max-width:740px}
+@media screen and (max-width:790px){body{padding:14px}.grid{grid-template-columns:1fr}em,.off{display:none}.cell{min-height:0;display:flex;align-items:center;gap:8px;border-right:0}.cell:nth-child(7n+1){border-left:0}.cell b{min-width:80px;font-size:16px}.cell b:before{content:attr(data-dow) ' '}.cell input{font-size:16px}.top span{display:none}nav a{padding:6px}}
+@page{size:landscape;margin:12mm}
+@media print{body{padding:0;background:white;max-width:none}header,h1,p,nav,small,#help,.cell input{display:none}article{box-shadow:none;margin:0;padding:0}.grid{margin-top:3mm}.cell{height:23mm;min-height:0}.cell span{display:block;font:10pt/1.16 Arial;white-space:pre-wrap}.cell b{font-size:13pt;margin-bottom:1mm}strong{font-size:28pt}.foot{margin-top:3mm}}
+</style></head><body>
+<header><b>Yearfold</b><a href="./">Full year &amp; school day counter</a></header>
+<h1>January 2027 printable calendar</h1>
+<p>January 1 falls on a Friday. Type a reminder beside any date, or leave the boxes blank for handwriting.</p>
+<nav aria-label="Print options"><select id="start" aria-label="First day of week"><option value="0">Sunday start</option><option value="1">Monday start</option></select><button onclick="window.print()">Print / Save PDF</button> Blank PDFs (Sunday) <a download href="january-letter.pdf">US Letter</a><a download href="january-a4.pdf">A4</a></nav>
+<small>20 characters per day. Notes stay in this tab. Save a PDF before closing or refreshing.</small>
+<article><div class="top"><strong>January 2027</strong><span>01 &nbsp; / &nbsp; 12</span></div><div class="grid" id="days"></div><div class="foot"><span id="count" role="status">31 days</span><b>Yearfold</b></div></article>
+<section id="help"><h2>How to print with your notes</h2><p>Choose Print / Save PDF above and set the paper to landscape. Turn off browser headers and footers. Check that all dates fit on one sheet. The two direct downloads are blank. Add notes on this page before exporting, as the PDFs have no editable fields.</p></section>
+<script>
+const start=document.querySelector('#start'),days=document.querySelector('#days'),week=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function make(tag,cls,txt=''){const x=document.createElement(tag);x.className=cls;x.textContent=txt;return x}
+const cells=Array.from({length:31},(_,i)=>{
+ const dow=(5+i)%7,el=make('div','cell'+(dow===0||dow===6?' week':'')),num=make('b','',i+1),field=make('input',''),note=make('span','');
+ num.dataset.dow=week[dow];field.maxLength=20;field.setAttribute('aria-label',week[dow]+' January '+(i+1)+' note');field.autocomplete='off';
+ field.oninput=()=>{note.textContent=field.value;const n=cells.filter(c=>c.lastChild.textContent.trim()).length;document.querySelector('#count').textContent='31 days'+(n?' · '+n+(n===1?' note':' notes'):'')};
+ el.append(num,field,note);return el
+});
+function draw(){const m=Number(start.value);days.replaceChildren(...week.map((_,i)=>make('em','',week[(i+m)%7])));for(let k=0;k<5-m;k++)days.append(make('div','cell off'));days.append(...cells);while(days.children.length%7)days.append(make('div','cell off'))}
+start.onchange=draw;draw()
+</script></body></html>
+
