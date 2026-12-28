@@ -1,1 +1,27 @@
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://macouinea-web.github.io/2027-printable-calendar/</loc></url><url><loc>https://macouinea-web.github.io/2027-printable-calendar/january-2027.html</loc></url><url><loc>https://macouinea-web.github.io/2027-printable-calendar/2027-calendar-with-holidays.html</loc></url><url><loc>https://macouinea-web.github.io/2027-printable-calendar/calendario-2027.html</loc></url><url><loc>https://macouinea-web.github.io/2027-printable-calendar/calendrier-2027.html</loc></url></urlset>
+<?xml version='1.0' encoding='utf-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://macouinea-web.github.io/2027-printable-calendar/</loc>
+    <image:image>
+      <image:loc>https://macouinea-web.github.io/2027-printable-calendar/2027-calendar-sunday-start.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://macouinea-web.github.io/2027-printable-calendar/january-2027.html</loc>
+  </url>
+  <url>
+    <loc>https://macouinea-web.github.io/2027-printable-calendar/2027-calendar-with-holidays.html</loc>
+  </url>
+  <url>
+    <loc>https://macouinea-web.github.io/2027-printable-calendar/calendario-2027.html</loc>
+    <image:image>
+      <image:loc>https://macouinea-web.github.io/2027-printable-calendar/calendario-2027-lunes.png</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://macouinea-web.github.io/2027-printable-calendar/calendrier-2027.html</loc>
+    <image:image>
+      <image:loc>https://macouinea-web.github.io/2027-printable-calendar/calendrier-2027-france-jours-feries.png</image:loc>
+    </image:image>
+  </url>
+</urlset>
