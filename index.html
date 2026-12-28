@@ -26,20 +26,22 @@ header{border-bottom:1px solid #bcc1c2;padding:0 0 14px}header b{font: bold 28px
 @page{size:landscape;margin:10mm}
 @media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white}main,.shell,#paper{padding:0;margin:0;display:block;box-shadow:none}main>header,main>h1,main>p,aside,.copy{display:none}#grid{gap:3mm 5mm;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,45mm)}.dates{gap:0}.dates span{font:10pt/5mm Arial}.dates b{font-size:8pt}.mo h2{font-size:12pt;margin-bottom:1mm}.bar{padding-bottom:2mm;margin-bottom:4mm}.bar strong{font-size:20pt}.bar span,footer{font-size:9pt}footer{margin-top:3mm;padding-top:2mm}.goal{outline:1px solid #21344d;text-decoration:underline;color:black;background:#fff}}
 @media print{#paper[hidden]{display:none!important}aside:has(#error:not(:empty)){display:block}aside>:not(#error){display:none!important}}
+#milestones:not(:empty){margin:12px 0 4px;padding:12px;background:#eff4f5;border-left:3px solid #25506a;font-size:15px;line-height:1.6;white-space:pre-line}
+#school-days{scroll-margin-top:12px}
 </style></head><body><main><header><b>Yearfold</b><a href="calendrier-2027.html" lang="fr">Français</a><a hreflang="es" lang="es" href="calendario-2027.html">Español</a><button class="primary" id="print">Print / Save PDF</button></header>
-<h1>2027 printable calendar</h1><p>Twelve months on one sheet. Count school days around your breaks or open the <a href="2027-calendar-with-holidays.html">2027 calendar with US federal holidays</a>. <a href="#png2027">View 2027 image</a></p>
-<div class="shell"><aside><div class="row"><label>First month<select id="month"></select></label><label>Year<br><input id="year" type="number" min="2000" max="2099" value="2027"></label></div>
+<h1>2027 printable calendar</h1><p>Twelve months on one sheet. <a href="#school-days">Find your 100th and 180th school days</a> or open the <a href="2027-calendar-with-holidays.html">2027 calendar with US federal holidays</a>. <a href="#png2027">View 2027 image</a></p>
+<div class="shell"><aside id="school-days"><div class="row"><label>First month<select id="month"></select></label><label>Year<br><input id="year" type="number" min="2000" max="2099" value="2027"></label></div>
 <label>Week starts<select id="week"><option value="0">Sunday</option><option value="1">Monday</option></select></label>
-<details id="school"><summary>Count school days</summary><p>Opening this section enables the counter. Count Monday to Friday, including the first day if eligible. Close it for a plain calendar.</p>
+<details id="school"><summary>Count school days</summary><p>Select the first month and year above, then enter your term dates. Weekdays count from day one. Add every school closure, including holidays.</p>
 <label>First day<input id="start" type="date"></label><label>Last day<input id="end" type="date"></label>
 <b>Exclude a break</b><p>For one day, fill only From.</p><label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label>
-<button id="add">Add break</button><ul id="list"></ul><small id="feedback" role="status"></small></details>
+<button id="add">Add break</button><ul id="list"></ul><small id="feedback" role="status"></small><div id="milestones" role="status"></div></details>
 <p id="error" role="alert"></p><button id="undo" disabled>Undo</button> <button id="reset">Reset</button><p id="note">Use Undo to restore the previous calendar. Changes stay in this tab and disappear on reload.</p></aside>
 <div id="paper"><div class="bar"><strong id="title"></strong><span id="stats" role="status"></span></div><div id="grid"></div><footer><span id="legend"></span><b>Yearfold</b></footer></div></div>
 <figure id="png2027"><a href="2027-calendar-sunday-start.png"><img src="2027-calendar-sunday-start.png" width="2200" height="1700" alt="January through December 2027 with weekends shaded. Enlarge" loading="lazy"></a>
 <figcaption><h2>2027 calendar on one page · Sunday start</h2><p>Save the year to your phone for offline use. This Sunday-start image has no holidays or personal dates. To keep your edits, use Print / Save PDF.</p><a download href="2027-calendar-sunday-start.png">Download 2027 calendar PNG</a><br><small>2200 × 1700 px</small></figcaption></figure>
 <div class="copy"><p><a href="january-2027.html">January 2027 printable calendar</a> · Add notes to individual dates and print one month.</p><p>Need to keep editing after you save? <a href="January-2027-Try.pdf" download>Try a fillable January PDF</a> · US Letter, Sunday start. Save a copy in a desktop PDF reader and reopen it to check your notes.</p><h2>Download a plain 2027 calendar</h2><p>Sunday start, no school dates. <a href="2027-letter.pdf" download>US Letter PDF</a> · <a href="2027-a4.pdf" download>A4 PDF</a>. For your custom dates use Print / Save PDF above.</p><h2>Print on A4 or US Letter</h2><p>Choose landscape, 100% scale and no browser headers or footers. Confirm one page in the print preview. If your printer adds larger margins, select Fit to page.</p>
-<h2>When is the 100th day of school?</h2><p>Choose your academic year’s starting month first. Open the counter, set your first and last dates and add all weekday closures, including holidays. The 100th and 180th counted days are marked when reached. Breaks include both endpoints. Overlapping breaks count once. This estimates weekdays only. Weekend makeup days and half-day rules are not included.</p></div></main>
+<h2>When is the 100th day of school?</h2><p>Choose your academic year’s starting month first. <a href="#school-days">Open the counter</a>, set your first and last dates and add all weekday closures, including holidays. The 100th and 180th counted days are marked when reached. Breaks include both endpoints. Overlapping breaks count once. This estimates weekdays only. Weekend makeup days and half-day rules are not included.</p><p><strong>Example for 2027–28.</strong> From August 23, 2027 to June 9, 2028, there are 210 weekdays. Exclude December 20–31 and December 27–January 3. These breaks overlap, so only 11 weekdays come out. With no other closures, day 100 falls on January 24 and day 180 on May 15, 2028. Your district’s dates will differ.</p></div></main>
 <script>
 const $=id=>document.getElementById(id),fields=['month','year','week','start','end','from','to'],day=86400000,iso=t=>new Date(t).toISOString().slice(0,10),parse=v=>Date.parse(v+'T00:00:00Z'),fmt=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}),months='January February March April May June July August September October November December'.split(' ');
 months.forEach((v,i)=>$('month').add(new Option(v,i)));
@@ -50,6 +52,7 @@ function defaults(){let [a,b]=span();$('start').value=iso(a);$('end').value=iso(
 function node(tag,s,cls=''){let n=document.createElement(tag);n.textContent=s;n.className=cls;return n}
 function bad(s){$('error').textContent=s;$('paper').hidden=true;$('print').disabled=true}
 function draw(){
+ $('milestones').textContent='';
  const cur=snapshot();if(last&&cur!==last&&!restoring){historyList.push(last);if(historyList.length>50)historyList.shift()}last=cur;$('undo').disabled=!historyList.length;
  $('error').textContent='';$('feedback').textContent='';$('list').replaceChildren();
  breaks.forEach(([x,y],i)=>{let li=node('li',''),b=node('button',fmt(x)+(x===y?'':' – '+fmt(y))+' ×');b.setAttribute('aria-label','Remove '+b.textContent);b.onclick=()=>{breaks.splice(i,1);draw()};li.append(b);$('list').append(li)});
@@ -74,6 +77,7 @@ function draw(){
  else if([100,180].includes(++n)){cl='goal';goals.push('Day '+n+' · '+fmt(t))}}}
  let cell=node('span',dt.getUTCDate(),cl);cell.dataset.date=iso(t);g.append(cell)
  }}
+ if(school)$('milestones').textContent=n+' weekdays counted'+(skip?' · '+skip+' excluded':'')+'\n'+[100,180].map((num,i)=>goals[i]||('Day '+num+' · not reached')).join('\n');
  $('stats').textContent=school?n+' weekdays counted · '+skip+' excluded':(w?'Monday':'Sunday')+' start';
  $('legend').textContent=school?(goals.join('    /    ')||'Fewer than 100 days')+' · '+fmt(s)+' – '+fmt(e):'12 months · '+((b-a)/day+1)+' days';
 }
@@ -87,5 +91,9 @@ fields.forEach(k=>$(k).onchange=()=>{if(['year','month'].includes(k)&&$('year').
 const [old]=JSON.parse(last),y=+old[1],m=+old[0];
 if(!breaks.length&&!$('from').value&&!$('to').value&&old[3]===iso(Date.UTC(y,m,1))&&old[4]===iso(Date.UTC(y+1,m,1)-day))defaults()
 }draw()});
-window.addEventListener('beforeprint',draw);$('print').onclick=()=>{draw();if(!$('print').disabled)window.print()};defaults();draw();
+window.addEventListener('beforeprint',draw);$('print').onclick=()=>{draw();if(!$('print').disabled)window.print()};
+function openSchool(){if(location.hash==='#school-days')$('school').open=true}
+window.addEventListener('hashchange',openSchool);
+document.querySelectorAll('a[href="#school-days"]').forEach(a=>a.addEventListener('click',()=>{$('school').open=true}));
+defaults();openSchool();draw();
 </script></body></html>
